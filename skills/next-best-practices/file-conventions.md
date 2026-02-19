@@ -100,7 +100,6 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
 export function middleware(request: NextRequest) {
-  // Auth, redirects, rewrites, etc.
   return NextResponse.next();
 }
 
@@ -111,7 +110,7 @@ export const config = {
 
 ### Next.js 16+: `proxy.ts`
 
-Renamed for clarity - same capabilities, different names:
+In v16, renamed to `proxy.ts`:
 
 ```ts
 // proxy.ts (root of project)
@@ -119,7 +118,6 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
 export function proxy(request: NextRequest) {
-  // Same logic as middleware
   return NextResponse.next();
 }
 
@@ -128,12 +126,11 @@ export const proxyConfig = {
 };
 ```
 
-| Version | File | Export | Config |
-|---------|------|--------|--------|
-| v14-15 | `middleware.ts` | `middleware()` | `config` |
-| v16+ | `proxy.ts` | `proxy()` | `proxyConfig` |
-
-**Migration**: Run `npx @next/codemod@latest upgrade` to auto-rename.
+| Aspect | Next.js 14-15 | Next.js 16+ |
+|--------|---------------|-----------|
+| File name | `middleware.ts` | `proxy.ts` |
+| Exported function | `middleware()` | `proxy()` |
+| Config export | `config` | `proxyConfig` |
 
 ## File Conventions Reference
 
